@@ -1,0 +1,114 @@
+schema_version: "1.0"
+
+extension:
+  id: speclan
+  name: SPECLAN Spec Format
+  version: 0.1.0
+  author: Digital Dividend
+  repository: https://github.com/thlandgraf/speckit-speclan
+  license: Apache-2.0
+  homepage: https://speclan.net
+  description: >-
+    Author, refine, and govern SPECLAN specifications from any AI coding agent
+    via spec-kit's slash commands. Named entity model (Goal / Feature / Requirement),
+    status lifecycle gates, and change-request governance — portable across 30+ agents.
+
+requires:
+  spec_kit: ">=0.8"
+  tools:
+    - bash: ">=4"
+    - yq: ">=4"
+    - jq: ">=1.6"
+    - git: ">=2.30"
+  commands: []
+
+provides:
+  commands:
+    - id: specify
+      file: commands/specify.md
+    - id: clarify
+      file: commands/clarify.md
+    - id: plan
+      file: commands/plan.md
+    - id: implement
+      file: commands/implement.md
+    - id: status
+      file: commands/status.md
+    - id: cr.create
+      file: commands/cr-create.md
+    - id: cr.merge
+      file: commands/cr-merge.md
+    - id: cr.close
+      file: commands/cr-close.md
+  scripts:
+    - scripts/id-gen.sh
+    - scripts/id-gen.ps1
+    - scripts/frontmatter.sh
+    - scripts/frontmatter.ps1
+    - scripts/status-transition.sh
+    - scripts/status-transition.ps1
+    - scripts/tree-place.sh
+    - scripts/tree-place.ps1
+    - scripts/sanitize-filename.sh
+    - scripts/sanitize-filename.ps1
+    - scripts/speclan-common.sh
+    - scripts/speclan-common.ps1
+  config:
+    file: config-template.yml
+
+hooks:
+  after_specify: hooks/after_specify.md
+  after_clarify: hooks/after_clarify.md
+  before_implement: hooks/before_implement.md
+
+defaults:
+  spec_root: speclan
+  id_format:
+    goal: "G-###"
+    feature: "F-####"
+    requirement: "R-####"
+    change_request: "CR-####"
+  status_lifecycle:
+    - draft
+    - review
+    - approved
+    - in-development
+    - under-test
+    - released
+    - deprecated
+  locked_statuses:
+    - in-development
+    - under-test
+    - released
+  implementable_statuses:
+    - approved
+  cr_change_types:
+    - enhancement
+    - bugfix
+    - breaking
+    - deprecation
+    - documentation
+    - artifact
+  owner_strategy: git-user-email
+
+config_schema:
+  $schema: "http://json-schema.org/draft-07/schema#"
+  type: object
+  properties:
+    spec_root:
+      type: string
+    id_format:
+      type: object
+      additionalProperties:
+        type: string
+        pattern: "^[A-Z]+-#+$"
+    status_lifecycle:
+      type: array
+      items:
+        type: string
+    locked_statuses:
+      type: array
+      items:
+        type: string
+
+tags: [speclan, specifications, requirements, traceability]

@@ -1,0 +1,22 @@
+# SPECLAN extension configuration
+# Copied to .specify/extensions/speclan/config.yml on install.
+# Override any default from extension.yml here.
+
+# spec_root: speclan
+# id_format:
+#   goal: "G-###"
+#   feature: "F-####"
+#   requirement: "R-####"
+#   change_request: "CR-####"
+# status_lifecycle:
+#   - draft
+#   - review
+#   - approved
+#   - in-development
+#   - under-test
+#   - released
+#   - deprecated
+# locked_statuses:
+#   - in-development
+#   - under-test
+#   - released
